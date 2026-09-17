@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Reddit",
+  "version": "4.0.3",
+  "description": "Download Reddit videos, images, and post text from visible posts.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://reddit.com/*",
+    "https://www.reddit.com/*",
+    "https://*.reddit.com/*",
+    "https://redd.it/*",
+    "https://*.redd.it/*",
+    "https://v.redd.it/*",
+    "https://i.redd.it/*",
+    "https://preview.redd.it/*",
+    "https://external-preview.redd.it/*",
+    "https://*.redditmedia.com/*"
+  ],
+  "background": {
+    "service_worker": "background-reddit.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://reddit.com/*",
+        "https://www.reddit.com/*",
+        "https://*.reddit.com/*"
+      ],
+      "js": [
+        "serp-bundles/content-1.graph.js"
+      ],
+      "css": [
+        "styles/overlay-buttons.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Downloader for Reddit"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "offscreen-faststream.html",
+        "offscreen-faststream-legacy.js"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
